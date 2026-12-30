@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon budget du mois</title>
 <meta name="claude:search" content="Site de gestion de budget mensuel : on choisit un mois, on saisit ses revenus et ses dépenses par catégorie, et le site calcule ce qu'il reste, compare aux plafonds par catégorie et à un objectif d'épargne. Vue de l'année en barres mois par mois, lignes récurrentes, et import des factures et devis exportés depuis Tiime en CSV ou Excel. Bandeau vert avec le solde, aussi appelé suivi de budget, carnet de comptes ou tableau de trésorerie.">
+<meta name="theme-color" content="#0b3d2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon budget">
+<link rel="icon" id="favIco" href="data:,">
+<link rel="apple-touch-icon" id="appleIco" href="data:,">
+<link rel="manifest" id="manif" href="data:application/json,%7B%7D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -167,7 +174,26 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--sf2)}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(6,20,14,.5);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fade .2s ease}
 .modal[hidden]{display:none}
 .mbox{background:var(--sf);border-radius:22px;padding:24px;width:min(520px,100%);box-shadow:var(--sh2)}
-.mbox label[hidden]{display:none}
+.mbox label[hidden],.set label[hidden]{display:none}
+.icoBox{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;background:var(--sf);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.phone{width:240px;margin:auto;border-radius:36px;padding:12px;background:#111;box-shadow:var(--sh2)}
+.home{border-radius:26px;min-height:300px;padding:26px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;align-content:start;background:radial-gradient(120% 90% at 20% 0%,#3a6f8f,transparent 60%),radial-gradient(100% 80% at 100% 100%,#8a4f7d,transparent 60%),#1d2b3a}
+.app{display:grid;justify-items:center;gap:5px;color:#fff;font-size:11px;text-align:center}
+.app img,.app i{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.app img{animation:fade .3s ease}
+.ghostapp i{background:rgba(255,255,255,.22)}.ghostapp span{width:36px;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+.app span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swatches,.syms{display:flex;flex-wrap:wrap;gap:10px}
+.swatches button{width:44px;height:44px;border-radius:14px;border:3px solid transparent;cursor:pointer;box-shadow:var(--sh)}
+.swatches button[aria-checked=true]{border-color:var(--ink);transform:scale(1.08)}
+.syms button{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;display:grid;place-items:center;padding:0}
+.syms button img{width:40px;height:40px;border-radius:10px}
+.syms button[aria-checked=true]{border:2px solid var(--g);background:var(--mist)}
+.syms button:hover,.swatches button:hover{transform:translateY(-2px)}
+.howto{margin-top:14px;background:var(--sf2);border-radius:14px;padding:10px 14px}
+.howto summary{cursor:pointer;font-weight:600;min-height:28px}
+.howto p{margin:8px 0}
+@media(max-width:700px){.icoBox{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--hero);color:#fff;padding:12px 18px;border-radius:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:9;box-shadow:var(--sh2);display:flex;gap:10px;align-items:center}
 .toast::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -316,6 +342,25 @@ footer{padding:20px 0 40px}
   <div class="set" id="caps"></div>
   <h2 style="margin-top:26px">Lignes récurrentes</h2>
   <ul id="recList"></ul>
+  <h2 style="margin-top:26px">Icône sur le téléphone</h2>
+  <p class="note">Choisis l'icône et le nom qui s'affichent quand tu ajoutes le site sur l'écran d'accueil de ton téléphone.</p>
+  <div class="icoBox">
+    <div class="phone" aria-hidden="true"><div class="home"><div class="app"><img id="icoPrev" alt=""><span id="icoNameP">Mon budget</span></div><div class="app ghostapp"><i></i><span></span></div><div class="app ghostapp"><i></i><span></span></div><div class="app ghostapp"><i></i><span></span></div></div></div>
+    <div>
+      <h3 style="margin-top:0">Couleurs</h3><div class="swatches" id="icoThemes" role="radiogroup" aria-label="Couleurs de l'icône"></div>
+      <h3>Symbole</h3><div class="syms" id="icoSyms" role="radiogroup" aria-label="Symbole de l'icône"></div>
+      <div class="set" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <label id="icoTxtL">Lettres (2 max)<input id="icoTxt" maxlength="2" placeholder="MB"></label>
+        <label>Nom sous l'icône<input id="icoName" maxlength="14" placeholder="Mon budget"></label>
+      </div>
+      <div class="row2" style="margin-top:6px"><button class="ghost" id="icoDl">Télécharger l'icône (PNG)</button></div>
+      <details class="howto"><summary>Comment la mettre sur mon téléphone</summary>
+        <p><b>iPhone :</b> ouvre le site dans Safari à son adresse à lui, touche le bouton Partager puis « Sur l'écran d'accueil ». L'icône et le nom choisis ici apparaissent.</p>
+        <p><b>Android :</b> ouvre le site dans Chrome, menu ⋮ puis « Ajouter à l'écran d'accueil ».</p>
+        <p class="note">Ouvert à l'intérieur de Claude, le téléphone garde l'icône de Claude : utilise l'adresse propre du site, ou télécharge l'icône pour la poser avec l'app Raccourcis sur iPhone.</p>
+      </details>
+    </div>
+  </div>
   <h2 style="margin-top:26px">Sauvegarde</h2>
   <div class="row2"><button class="ghost" id="copyCsv">Copier l'année en CSV</button><button class="ghost" id="wipeTiime">Effacer les données Tiime</button></div>
   <p class="note" id="save"></p>
@@ -484,6 +529,7 @@ function renderTiime(){
 }
 
 function renderSettings(){
+  renderIco();
   $("goal").value=settings.goal||"";
   $("caps").innerHTML=CATS.map(c=>`<label><span><i class="dot" style="background:${ccol(c)}"></i>${c}</span><input type="number" inputmode="decimal" min="0" step="1" data-cap="${c}" value="${+settings.caps[c]||""}" placeholder="Pas de plafond"></label>`).join("");
   $("recList").innerHTML=settings.rec.length?settings.rec.map(r=>`<li class="it ${r.t}"><span class="n">${esc(r.name)}<span class="c">${esc(r.cat)}</span></span><span class="a">${r.t==="exp"?"−":"+"} ${eur(r.amt)}</span><button class="x" data-rdel="${esc(r.id)}" aria-label="Retirer ${esc(r.name)} des lignes récurrentes">×</button></li>`).join(""):`<li class="empty">Coche « Revient chaque mois » en ajoutant une ligne pour la retrouver ici.</li>`;
@@ -600,6 +646,52 @@ function doImport(kind,m,body,allPaid){
 }
 
 
+
+/* ---------- ICÔNE DU TÉLÉPHONE ---------- */
+const ITH=[{id:"emerald",n:"Émeraude",a:"#0b3d2c",b:"#12a150",f:"#ffffff",x:"#c8f56d"},{id:"lime",n:"Citron",a:"#c8f56d",b:"#eaffbf",f:"#0b3d2c",x:"#12a150"},{id:"coral",n:"Corail",a:"#e0464b",b:"#ff9078",f:"#ffffff",x:"#ffe0d6"},{id:"sun",n:"Soleil",a:"#f5a524",b:"#ffd166",f:"#3b2500",x:"#ffffff"},{id:"night",n:"Nuit",a:"#0f1a3a",b:"#4f7cff",f:"#ffffff",x:"#9fd0ff"},{id:"sky",n:"Lagon",a:"#0e7490",b:"#5ee0e8",f:"#ffffff",x:"#e0fbff"},{id:"rose",n:"Rose",a:"#d9467a",b:"#ffa3c0",f:"#ffffff",x:"#ffe4ee"},{id:"ink",n:"Noir",a:"#0f1a15",b:"#33443b",f:"#c8f56d",x:"#ffffff"}];
+const ISY=[{id:"euro",n:"Euro"},{id:"wallet",n:"Portefeuille",p:"M3 7.5A2.5 2.5 0 0 1 5.5 5H17v2.5M3 7.5V17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7.5a2 2 0 0 0-2-2H3.5M16.5 13.5h.5"},{id:"piggy",n:"Tirelire",p:"M18.5 10.5c-.6-3-3.4-5-7-5-4.1 0-7 2.6-7 6 0 2 1 3.6 2.6 4.6V19h2.8v-1.6h3.2V19h2.8v-2.6c.9-.6 1.6-1.4 2-2.4h1.6v-3.5h-1zM10 8.5h3M15.5 11h.01"},{id:"chart",n:"Graphique",p:"M4 20h16M6.5 20v-6M12 20V6M17.5 20v-9"},{id:"coins",n:"Pièces",p:"M12 9c3.9 0 7-1.1 7-2.5S15.9 4 12 4 5 5.1 5 6.5 8.1 9 12 9zM5 6.5v5C5 12.9 8.1 14 12 14s7-1.1 7-2.5v-5M5 11.5v5C5 17.9 8.1 19 12 19s7-1.1 7-2.5v-5"},{id:"txt",n:"Lettres"}];
+const icoDef={th:"emerald",sym:"euro",txt:"MB",name:"Mon budget"};
+const icoCfg=()=>Object.assign({},icoDef,settings.icon||{});
+function drawIco(cfg,S){
+  const c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),t=ITH.find(x=>x.id===cfg.th)||ITH[0];
+  const gr=g.createLinearGradient(0,0,S,S);gr.addColorStop(0,t.a);gr.addColorStop(1,t.b);g.fillStyle=gr;g.fillRect(0,0,S,S);
+  g.fillStyle="rgba(255,255,255,.10)";g.beginPath();g.arc(S*.86,S*.12,S*.38,0,7);g.fill();
+  g.fillStyle="rgba(0,0,0,.08)";g.beginPath();g.arc(S*.08,S*.98,S*.34,0,7);g.fill();
+  const sy=ISY.find(x=>x.id===cfg.sym)||ISY[0];g.fillStyle=t.f;g.strokeStyle=t.f;g.textAlign="center";g.textBaseline="middle";
+  if(sy.p){const k=S*.6/24;g.save();g.translate(S*.2,S*.2);g.scale(k,k);g.lineWidth=2;g.lineCap="round";g.lineJoin="round";g.stroke(new Path2D(sy.p));g.restore();
+    g.fillStyle=t.x;g.beginPath();g.arc(S*.78,S*.24,S*.065,0,7);g.fill()}
+  else{const txt=sy.id==="euro"?"€":(cfg.txt||"MB").slice(0,2).toUpperCase();g.font=`600 ${sy.id==="euro"?S*.62:txt.length>1?S*.42:S*.56}px "Space Grotesk",Inter,sans-serif`;g.fillText(txt,S/2,S*.53);
+    g.fillStyle=t.x;g.fillRect(S*.32,S*.8,S*.36,S*.035)}
+  return c;
+}
+let icoKey="";
+async function applyIco(force){
+  const cfg=icoCfg(),k=JSON.stringify(cfg);if(k===icoKey&&!force)return;icoKey=k;
+  try{await document.fonts.load('600 40px "Space Grotesk"')}catch(e){}
+  const i512=drawIco(cfg,512).toDataURL("image/png"),i180=drawIco(cfg,180).toDataURL("image/png"),t=ITH.find(x=>x.id===cfg.th)||ITH[0];
+  $("favIco").href=drawIco(cfg,64).toDataURL("image/png");$("appleIco").href=i180;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content=cfg.name||"Mon budget";document.querySelector('meta[name="theme-color"]').content=t.a;
+  const start=location.href.split("#")[0];
+  const man={name:cfg.name||"Mon budget",short_name:cfg.name||"Mon budget",start_url:start,scope:start.replace(/[^/]*$/,""),display:"standalone",background_color:t.a,theme_color:t.a,icons:[{src:i512,sizes:"512x512",type:"image/png",purpose:"any"},{src:i180,sizes:"180x180",type:"image/png"}]};
+  $("manif").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(man));
+  if($("icoPrev")){$("icoPrev").src=drawIco(cfg,168).toDataURL("image/png");$("icoNameP").textContent=cfg.name||"Mon budget"}
+}
+function renderIco(){
+  const cfg=icoCfg();
+  $("icoThemes").innerHTML=ITH.map(t=>`<button type="button" role="radio" aria-checked="${t.id===cfg.th}" aria-label="${t.n}" title="${t.n}" data-th="${t.id}" style="background:linear-gradient(135deg,${t.a},${t.b})"></button>`).join("");
+  $("icoSyms").innerHTML=ISY.map(x=>`<button type="button" role="radio" aria-checked="${x.id===cfg.sym}" aria-label="${x.n}" title="${x.n}" data-sym="${x.id}"><img alt="" src="${drawIco({...cfg,sym:x.id},80).toDataURL()}"></button>`).join("");
+  $("icoTxt").value=cfg.txt;$("icoName").value=cfg.name;$("icoTxtL").hidden=cfg.sym!=="txt";
+  applyIco(true);
+}
+const setIco=o=>{settings.icon=Object.assign(icoCfg(),o);persist("settings");renderIco()};
+$("icoThemes").addEventListener("click",e=>{const b=e.target.closest("[data-th]");if(b)setIco({th:b.dataset.th})});
+$("icoSyms").addEventListener("click",e=>{const b=e.target.closest("[data-sym]");if(b)setIco({sym:b.dataset.sym})});
+$("icoTxt").addEventListener("input",()=>{settings.icon=Object.assign(icoCfg(),{txt:$("icoTxt").value.trim()});applyIco();clearTimeout(setIco.t);setIco.t=setTimeout(()=>{persist("settings");renderIco()},500)});
+$("icoName").addEventListener("input",()=>{settings.icon=Object.assign(icoCfg(),{name:$("icoName").value.trim()||"Mon budget"});applyIco();clearTimeout(setIco.t);setIco.t=setTimeout(()=>persist("settings"),500)});
+$("icoDl").onclick=async()=>{const c=drawIco(icoCfg(),1024);const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(!dl){toast("Le téléchargement marche dans le site ouvert sur claude.ai");return}
+  try{await dl.save({filename:"icone-budget.png",data:blob});toast("Icône téléchargée")}catch(err){toast(err&&err.code==="declined"?"Téléchargement annulé":"Téléchargement impossible ici")}};
+
 /* ---------- FICHE RÉCAP PDF ---------- */
 let dl=null;
 function loadPdf(){const L=u=>new Promise((ok,ko)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});return window.jspdf&&window.jspdf.jsPDF.API.autoTable?Promise.resolve():L("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js").then(()=>L("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"))}
@@ -679,7 +771,7 @@ function buildPdf(per,sc,y,m){
 }
 
 /* ---------- démarrage ---------- */
-fillCats();route();setSave("Enregistré sur cet appareil");
+fillCats();route();setSave("Enregistré sur cet appareil");applyIco();
 (async()=>{try{const c=window.claude;if(c&&c.use)dl=await c.use("downloads")}catch(e){}})();
 (async()=>{
   try{const c=window.claude;if(!c||!c.use)return;
@@ -689,7 +781,7 @@ fillCats();route();setSave("Enregistré sur cet appareil");
     await Promise.all([fetchDoc("settings"),fetchDoc("tiime"),...Array.from({length:12},(_,i)=>fetchDoc(key(year,i)))]);
     for(const k of Object.keys(dirty))if(dirty[k]&&loaded[k])persist(k);
     for(const k of Object.keys(data))if(!loaded[k]&&(data[k].inc.length||data[k].exp.length))fetchDoc(k);
-    setSave("Enregistré dans ton compte");renderAll();
+    setSave("Enregistré dans ton compte");renderAll();applyIco();
   }catch(e){}
 })();
 }
